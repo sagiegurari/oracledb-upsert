@@ -17,6 +17,9 @@
 This library extends the oracledb connection object with a new upsert function to enable to run UPDATE or INSERT based on the
 data currently in the DB.
 
+This is a Node.js library, not a browser library. It supports Node.js 20.19+, 22.13+, and 24+, and
+`simple-oracledb` 2 or 3. The callback and Promise APIs remain unchanged.
+
 <a name="usage"></a>
 ## Usage
 In order to use this library, you need to extend the main oracledb object as follows:
@@ -104,6 +107,7 @@ npm install --save oracledb-upsert
 
 This library doesn't define oracledb as a dependency and therefore it is not installed when installing oracledb-upsert.<br>
 You should define oracledb in your package.json and install it based on the oracledb installation instructions found at: [installation guide](https://github.com/oracle/node-oracledb/blob/master/INSTALL.md)
+Install `simple-oracledb` as well; it is a peer dependency.
 
 ## API Documentation
 See full docs at: [API Docs](docs/api.md)

@@ -1,4 +1,4 @@
-name: CI
+name: Node ${{ matrix.node-version }} / simple-oracledb ${{ matrix.simple-oracledb }}
 on: [push, pull_request]
 env:
   CLICOLOR_FORCE: 1
@@ -9,20 +9,22 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        node-version: ['18.x']
+        node-version: ['20.x', '22.x']
+        simple-oracledb: ['2', '3']
     steps:
     - name: Checkout
-      uses: actions/checkout@v2
+      uses: actions/checkout@v7.0.1
     - name: Install node.js
-      uses: actions/setup-node@v1
+      uses: actions/setup-node@v7.2.0
       with:
         node-version: ${{ matrix.node-version }}
     - name: Install Dependencies
-      run: npm install && npm install --no-save simple-oracledb
+      run: npm install && npm install --no-save simple-oracledb@${{ matrix.simple-oracledb }}
     - name: Run CI
       run: npm test
     - name: Coveralls
-      uses: coverallsapp/github-action@master
+      if: matrix.node-version == '22.x' && matrix.simple-oracledb == '3'
+      uses: coverallsapp/github-action@v2.3.8
       with:
         github-token: ${{ secrets.GITHUB_TOKEN }}
-        path-to-lcov: './coverage/lcov.info'
+        file: './coverage/lcov.info'

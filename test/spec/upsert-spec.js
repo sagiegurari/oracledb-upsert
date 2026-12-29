@@ -1,12 +1,16 @@
 'use strict';
 
-const chai = require('chai');
-const assert = chai.assert;
-const PromiseLib = global.Promise || require('promiscuous');
+let assert;
 const SimpleOracleDB = require('simple-oracledb');
 require('../../lib/upsert');
 
 describe('upsert Tests', function () {
+    before(async function () {
+        ({
+            assert
+        } = await import('chai'));
+    });
+
     const asArray = function (args) {
         return Array.prototype.slice.call(args, 0);
     };
@@ -217,8 +221,6 @@ describe('upsert Tests', function () {
                     arguments[arguments.length - 1](new Error('test update2 error'));
                 };
 
-                global.Promise = PromiseLib;
-
                 const promise = connection.upsert({}, {}, {});
 
                 promise.then(function () {
@@ -274,8 +276,6 @@ describe('upsert Tests', function () {
                         rowsAffected: 1
                     });
                 };
-
-                global.Promise = PromiseLib;
 
                 const promise = connection.upsert({}, {}, {});
 
@@ -344,8 +344,6 @@ describe('upsert Tests', function () {
                         rowsAffected: 1
                     });
                 };
-
-                global.Promise = PromiseLib;
 
                 const promise = connection.upsert({
                     query: 'SELECT * FROM MY_TABLE WHERE A = :a',
