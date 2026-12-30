@@ -61,7 +61,15 @@
   "overrides": {
     "mocha": {
       "strip-json-comments": "5.0.3"
-    }
+    },
+    "glob": "15.0.20",
+    "minimatch": "11.0.31",
+    "file-entry-cache": "11.1.5",
+    "flat-cache": "6.1.23",
+    "cacheable": "2.5.0",
+    "@cacheable/memory": "2.2.0",
+    "@cacheable/utils": "2.5.0",
+    "qified": "0.10.1"
   },
   "files": [
     "index.js",

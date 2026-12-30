@@ -20,7 +20,8 @@ data currently in the DB.
 This is a Node.js library, not a browser library. It supports Node.js 20.19+, 22.13+, and 24+, and
 declares a peer dependency on `simple-oracledb` 2, 3, or 4. Version 4 is allowed in preparation for
 its release; CI tests published versions 2 and 3 and will add 4 after it is published. The callback
-and Promise APIs remain unchanged.
+and Promise APIs remain unchanged. The lockfile uses the published `simple-oracledb` 3 for
+development and the publish workflow.
 
 <a name="usage"></a>
 ## Usage

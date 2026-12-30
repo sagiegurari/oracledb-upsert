@@ -27,4 +27,9 @@ npm test
 npm run lint
 ````
 
+* The lockfile overrides glob and minimatch in development tooling to address their published
+  advisories. It also pins compatible cache dependencies and Mocha's strip-json-comments for
+  Node 20 support. Revisit these overrides when upstream tools update their dependencies; run
+  formatting, lint, documentation generation, and tests on both supported Node versions.
+
 * There are many automatic unit tests as part of the library which provide full coverage of the functionality.<br>Any fix/enhancement must come with a set of tests to ensure it's working well.
