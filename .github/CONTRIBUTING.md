@@ -28,8 +28,11 @@ npm run lint
 ````
 
 * The lockfile overrides glob and minimatch in development tooling to address their published
-  advisories. It also pins compatible cache dependencies and Mocha's strip-json-comments for
-  Node 20 support. Revisit these overrides when upstream tools update their dependencies; run
-  formatting, lint, documentation generation, and tests on both supported Node versions.
+  advisories. It also pins compatible cache dependencies, Mocha's strip-json-comments, and
+  js-beautify's nopt (nopt 10 requires Node ^22.22.2) for Node 20 support. Stylelint is held
+  at 17.16/config-standard 40 for the same reason; Stylelint 18/config-standard 41 require
+  Node ^22.22.2. Revisit these overrides and holds when upstream tools update their
+  dependencies or Node 20 support is dropped; run formatting, lint, documentation generation,
+  and tests on both supported Node versions.
 
 * There are many automatic unit tests as part of the library which provide full coverage of the functionality.<br>Any fix/enhancement must come with a set of tests to ensure it's working well.
