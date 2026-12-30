@@ -51,7 +51,7 @@
     "globals": "^17.15.1",
     "mocha": "^12.0.3",
     "nyc": "^18.0.0",
-    "simple-oracledb": "^2 || ^3",
+    "simple-oracledb": "^2 || ^3 || ^4",
     "stylelint": "^17.16.0",
     "stylelint-config-standard": "^40.0.0"
   },
