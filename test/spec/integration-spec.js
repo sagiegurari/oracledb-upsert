@@ -1,10 +1,15 @@
 'use strict';
 
 const asyncLib = require('async');
-const chai = require('chai');
-const assert = chai.assert;
+let assert;
 
 describe('Integration Tests', function () {
+    before(async function () {
+        ({
+            assert
+        } = await import('chai'));
+    });
+
     const self = this;
 
     let integrated = true;

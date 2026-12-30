@@ -1,28 +1,47 @@
 name: CI
 on: [push, pull_request]
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 env:
   CLICOLOR_FORCE: 1
 jobs:
   ci:
-    name: CI
+    name: Node ${{ matrix.node-version }} / simple-oracledb ${{ matrix.simple-oracledb }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        node-version: ['18.x']
+        node-version: ['20.x', '22.x']
+        simple-oracledb: ['2', '3']
     steps:
     - name: Checkout
-      uses: actions/checkout@v2
+      uses: actions/checkout@v7.0.1
     - name: Install node.js
-      uses: actions/setup-node@v1
+      uses: actions/setup-node@v7.2.0
       with:
         node-version: ${{ matrix.node-version }}
     - name: Install Dependencies
-      run: npm install && npm install --no-save simple-oracledb
+      run: |
+        npm ci
+        npm install --no-save simple-oracledb@${{ matrix.simple-oracledb }}
     - name: Run CI
       run: npm test
+  coverage:
+    name: Coverage
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v7.0.1
+    - uses: actions/setup-node@v7.2.0
+      with:
+        node-version: '22.x'
+    - run: npm ci
+    - run: npm audit
+    - run: npm test
     - name: Coveralls
-      uses: coverallsapp/github-action@master
+      uses: coverallsapp/github-action@v2.3.8
       with:
         github-token: ${{ secrets.GITHUB_TOKEN }}
-        path-to-lcov: './coverage/lcov.info'
+        file: './coverage/lcov.info'
