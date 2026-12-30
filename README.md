@@ -18,9 +18,8 @@ This library extends the oracledb connection object with a new upsert function t
 data currently in the DB.
 
 This is a Node.js library, not a browser library. It supports Node.js 20 and newer, and
-declares a peer dependency on `simple-oracledb` 2, 3, or 4. Version 4 is allowed in preparation for
-its release; CI tests published versions 2 and 3 and will add 4 after it is published. The callback
-and Promise APIs remain unchanged. The lockfile uses the published `simple-oracledb` 3 for
+declares a peer dependency on `simple-oracledb` `^2 || ^3 || ^4`. CI tests versions 2, 3, and 4.
+The callback and Promise APIs remain unchanged. The lockfile uses `simple-oracledb` 4 for
 development and the publish workflow.
 
 <a name="usage"></a>
