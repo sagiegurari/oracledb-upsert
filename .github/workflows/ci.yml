@@ -2,6 +2,9 @@ name: CI
 on: [push, pull_request]
 permissions:
   contents: read
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 env:
   CLICOLOR_FORCE: 1
 jobs:
@@ -21,11 +24,22 @@ jobs:
       with:
         node-version: ${{ matrix.node-version }}
     - name: Install Dependencies
-      run: npm install && npm install --no-save simple-oracledb@${{ matrix.simple-oracledb }}
+      run: |
+        npm ci
+        npm install --no-save --package-lock=false simple-oracledb@${{ matrix.simple-oracledb }}
     - name: Run CI
       run: npm test
+  coverage:
+    name: Coverage
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v7.0.1
+    - uses: actions/setup-node@v7.2.0
+      with:
+        node-version: '22.x'
+    - run: npm ci
+    - run: npm test
     - name: Coveralls
-      if: matrix.node-version == '22.x' && matrix.simple-oracledb == '3'
       uses: coverallsapp/github-action@v2.3.8
       with:
         github-token: ${{ secrets.GITHUB_TOKEN }}

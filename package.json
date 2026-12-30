@@ -7,13 +7,13 @@
     "email": "sagiegurari@gmail.com"
   },
   "license": "Apache-2.0",
-  "homepage": "http://github.com/sagiegurari/oracledb-upsert",
+  "homepage": "https://github.com/sagiegurari/oracledb-upsert",
   "repository": {
     "type": "git",
-    "url": "http://github.com/sagiegurari/oracledb-upsert.git"
+    "url": "https://github.com/sagiegurari/oracledb-upsert.git"
   },
   "bugs": {
-    "url": "http://github.com/sagiegurari/oracledb-upsert/issues"
+    "url": "https://github.com/sagiegurari/oracledb-upsert/issues"
   },
   "keywords": [
     "oracle",
@@ -35,11 +35,11 @@
     "jstest": "mocha --exit ./test/spec/**/*.js",
     "coverage": "nyc --reporter=html --reporter=text --reporter=lcovonly --check-coverage=true mocha --exit ./test/spec/**/*.js",
     "docs": "jsdoc2md lib/**/*.js > ./docs/api.md",
-    "test": "npm run clean && npm run format && npm run lint && npm run docs && npm run coverage",
-    "postpublish": "git fetch && git pull"
+    "test": "npm run clean && npm run lint && npm run coverage",
+    "prepublishOnly": "npm test"
   },
   "peerDependencies": {
-    "simple-oracledb": "^2 || ^3"
+    "simple-oracledb": "^2 || ^3 || ^4"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -51,6 +51,7 @@
     "jsdoc-to-markdown": "^9.1.3",
     "mocha": "^12.0.3",
     "nyc": "^18.0.0",
+    "simple-oracledb": "^2 || ^3",
     "stylelint": "^17.16.0",
     "stylelint-config-standard": "^40.0.0"
   },
@@ -61,5 +62,9 @@
     "mocha": {
       "strip-json-comments": "5.0.3"
     }
-  }
+  },
+  "files": [
+    "index.js",
+    "lib/"
+  ]
 }
