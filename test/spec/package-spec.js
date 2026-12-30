@@ -13,6 +13,7 @@ describe('package configuration', function () {
 
     it('allows the planned peer while locking a published version for tests', function () {
         assert.equal(manifest.peerDependencies['simple-oracledb'], '^2 || ^3 || ^4');
+        assert.equal(manifest.engines.node, '>=20');
         assert.equal(lockfile.packages['node_modules/simple-oracledb'].version, '3.0.0');
     });
 
