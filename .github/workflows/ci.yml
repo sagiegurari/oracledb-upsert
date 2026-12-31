@@ -17,8 +17,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        node-version: ['20.x', '22.x']
-        simple-oracledb: ['2', '3', '4']
+        node-version: ['lts/*', 'latest']
+        simple-oracledb: ['4', '5']
     steps:
     - name: Checkout
       uses: actions/checkout@v7.0.1
@@ -39,7 +39,7 @@ jobs:
     - uses: actions/checkout@v7.0.1
     - uses: actions/setup-node@v7.2.0
       with:
-        node-version: '22.x'
+        node-version: 'lts/*'
     - run: npm ci
     - run: npm audit
     - run: npm test
