@@ -12,10 +12,10 @@ describe('package configuration', function () {
     });
 
     it('allows supported peers while locking version 4 for tests', function () {
-        assert.equal(manifest.peerDependencies['simple-oracledb'], '^2 || ^3 || ^4');
-        assert.equal(manifest.devDependencies['simple-oracledb'], '^2 || ^3 || ^4');
-        assert.equal(manifest.engines.node, '>=20');
-        assert.equal(lockfile.packages['node_modules/simple-oracledb'].version, '4.0.0');
+        assert.equal(manifest.peerDependencies['simple-oracledb'], '^4.0.0 || ^5.0.0');
+        assert.equal(manifest.devDependencies['simple-oracledb'], '^5.0.0');
+        assert.equal(manifest.engines.node, '>=22');
+        assert.equal(lockfile.packages['node_modules/simple-oracledb'].version, '5.0.0');
     });
 
     it('publishes only runtime files and has no postpublish hook', function () {
